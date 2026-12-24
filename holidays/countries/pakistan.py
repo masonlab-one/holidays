@@ -12,12 +12,26 @@
 
 from holidays.calendars import _CustomIslamicHolidays
 from holidays.calendars.gregorian import JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC
-from holidays.groups import InternationalHolidays, IslamicHolidays, StaticHolidays
+from holidays.constants import CHRISTIAN, OPTIONAL, PUBLIC
+from holidays.groups import (
+    ChristianHolidays,
+    HinduCalendarHolidays,
+    InternationalHolidays,
+    IslamicHolidays,
+    StaticHolidays,
+)
 from holidays.helpers import tr
 from holidays.holiday_base import HolidayBase
 
 
-class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolidays):
+class Pakistan(
+    HolidayBase,
+    ChristianHolidays,
+    HinduCalendarHolidays,
+    InternationalHolidays,
+    IslamicHolidays,
+    StaticHolidays,
+):
     """Pakistan holidays.
 
     References:
@@ -25,6 +39,8 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolida
         * <https://ur.wikipedia.org/wiki/تعطیلات_پاکستان>
         * [Public and optional holidays](https://web.archive.org/web/20250118105814/https://cabinet.gov.pk/Detail/OTE2ODBiYmItZmI0MS00NDAwLWE5NGUtYmE1MGVjYzllMzAz)
         * [No.10-01/2024-Min-II](https://web.archive.org/web/20241103080918/https://cabinet.gov.pk/SiteImage/Misc/files/Holidays/28-5-24.pdf)
+        * [Public and optional holidays 2025 (F.No.10-1/2024-Min-II)](https://www.npo.gov.pk/uploaded/2025/Public-Holidays-2025.pdf)
+        * [Public and optional holidays 2026](https://tribune.com.pk/story/2587924/govt-announces-public-and-optional-holidays-for-2026)
 
     Islamic holidays exact dates:
         * Ashura:
@@ -63,6 +79,7 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolida
     estimated_label = tr("%s (estimated)")
     # Achieved Independence on August 14th, 1947.
     start_year = 1948
+    supported_categories = (CHRISTIAN, OPTIONAL, PUBLIC)
     supported_languages = ("en_PK", "en_US", "ur_PK")
 
     def __init__(self, *args, islamic_show_estimated: bool = True, **kwargs):
@@ -75,6 +92,8 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolida
         In Pakistan, the dates of the Islamic calendar usually fall a day later than
         the corresponding dates in the Umm al-Qura calendar.
         """
+        ChristianHolidays.__init__(self)
+        HinduCalendarHolidays.__init__(self)
         InternationalHolidays.__init__(self)
         IslamicHolidays.__init__(
             self,
@@ -134,6 +153,57 @@ class Pakistan(HolidayBase, InternationalHolidays, IslamicHolidays, StaticHolida
         name = tr("Ashura")
         self._add_ashura_eve(name)
         self._add_ashura_day(name)
+
+    def _populate_christian_holidays(self):
+        # Holidays for Christian employees.
+        if self._year >= 2025:
+            # Day after Christmas.
+            self._add_christmas_day_two(tr("Day after Christmas"))
+
+    def _populate_optional_holidays(self):
+        # Optional holidays: with prior permission of the head of the organization, up to one for
+        # Muslim and up to three for non-Muslim observances a year.
+        if self._year < 2025:
+            return
+
+        # Chehlum.
+        self._add_arbaeen_day(tr("Chehlum"))
+
+        # Basant Panchami.
+        self._add_basant_panchami(tr("Basant Panchami"))
+
+        # Holi.
+        self._add_holi(tr("Holi"))
+
+        # Good Friday.
+        self._add_good_friday(tr("Good Friday"))
+
+        # Easter Sunday.
+        self._add_easter_sunday(tr("Easter Sunday"))
+
+        # Easter Monday.
+        self._add_easter_monday(tr("Easter Monday"))
+
+        # Baisakhi.
+        self._add_vaisakhi(tr("Baisakhi"))
+
+        # Eid-e-Rizwan.
+        self._add_holiday_apr_21(tr("Eid-e-Rizwan (Bahai)"))
+
+        # Nauroze.
+        self._add_parsi_new_year(tr("Nauroze (Parsi New Year)"))
+
+        # Krishna Janmashtami.
+        self._add_janmashtami(tr("Krishna Janmashtami"))
+
+        # Dussehra.
+        self._add_dussehra(tr("Dussehra"))
+
+        # Diwali.
+        self._add_diwali_india(tr("Diwali"))
+
+        # Birthday of Guru Nanak Dev Ji.
+        self._add_guru_nanak_jayanti(tr("Birthday of Guru Nanak Dev Ji"))
 
 
 class PK(Pakistan):

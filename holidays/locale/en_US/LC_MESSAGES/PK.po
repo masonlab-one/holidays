@@ -14,11 +14,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.107\n"
+"Project-Id-Version: Holidays 0.112\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2025-03-29 00:02+0500\n"
-"PO-Revision-Date: 2026-10-17 09:58+0500\n"
-"Last-Translator: Syed Ahmer Shah <syedahmershahofficial@gmail.com>\n"
+"PO-Revision-Date: 2026-12-21 09:35+0500\n"
+"Last-Translator: Ahmer Sohail <25718103+ahmersohail00@users.noreply.github.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
@@ -76,6 +76,62 @@ msgstr "Prophet's Birthday"
 #. Ashura.
 msgid "Ashura"
 msgstr "Ashura"
+
+#. Day after Christmas.
+msgid "Day after Christmas"
+msgstr "Day after Christmas"
+
+#. Chehlum.
+msgid "Chehlum"
+msgstr "Chehlum"
+
+#. Basant Panchami.
+msgid "Basant Panchami"
+msgstr "Basant Panchami"
+
+#. Holi.
+msgid "Holi"
+msgstr "Holi"
+
+#. Good Friday.
+msgid "Good Friday"
+msgstr "Good Friday"
+
+#. Easter Sunday.
+msgid "Easter Sunday"
+msgstr "Easter Sunday"
+
+#. Easter Monday.
+msgid "Easter Monday"
+msgstr "Easter Monday"
+
+#. Baisakhi.
+msgid "Baisakhi"
+msgstr "Baisakhi"
+
+#. Eid-e-Rizwan.
+msgid "Eid-e-Rizwan (Bahai)"
+msgstr "Eid-e-Rizwan (Bahai)"
+
+#. Nauroze.
+msgid "Nauroze (Parsi New Year)"
+msgstr "Nauroze (Parsi New Year)"
+
+#. Krishna Janmashtami.
+msgid "Krishna Janmashtami"
+msgstr "Krishna Janmashtami"
+
+#. Dussehra.
+msgid "Dussehra"
+msgstr "Dussehra"
+
+#. Diwali.
+msgid "Diwali"
+msgstr "Diwali"
+
+#. Birthday of Guru Nanak Dev Ji.
+msgid "Birthday of Guru Nanak Dev Ji"
+msgstr "Birthday of Guru Nanak Dev Ji"
 
 #. General Election Day.
 msgid "General Election Day"

@@ -12,6 +12,7 @@
 
 from unittest import TestCase
 
+from holidays.constants import CHRISTIAN, OPTIONAL
 from holidays.countries.pakistan import Pakistan
 from tests.common import CommonCountryTests
 
@@ -19,7 +20,17 @@ from tests.common import CommonCountryTests
 class TestPakistan(CommonCountryTests, TestCase):
     @classmethod
     def setUpClass(cls):
-        super().setUpClass(Pakistan)
+        super().setUpClass(
+            Pakistan,
+            years_christian=range(2025, 2050),
+            years_optional=range(2025, 2050),
+        )
+
+    def test_no_holidays(self):
+        super().test_no_holidays()
+
+        self.assertNoHolidays(Pakistan(categories=CHRISTIAN, years=range(self.start_year, 2025)))
+        self.assertNoHolidays(Pakistan(categories=OPTIONAL, years=range(self.start_year, 2025)))
 
     def test_special_holidays(self):
         self.assertHolidayName(
@@ -255,6 +266,45 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2022-12-25", "Quaid-e-Azam Day"),
         )
 
+    def test_day_after_christmas(self):
+        self.assertChristianHolidayName(
+            "Day after Christmas", (f"{year}-12-26" for year in range(2025, self.end_year))
+        )
+
+    def test_optional_2025(self):
+        self.assertOptionalHolidays(
+            Pakistan(categories=OPTIONAL, years=2025, islamic_show_estimated=False),
+            ("2025-02-02", "Basant Panchami"),
+            ("2025-03-14", "Holi"),
+            ("2025-04-13", "Baisakhi"),
+            ("2025-04-18", "Good Friday"),
+            ("2025-04-20", "Easter Sunday"),
+            ("2025-04-21", "Easter Monday; Eid-e-Rizwan (Bahai)"),
+            ("2025-08-15", "Chehlum; Nauroze (Parsi New Year)"),
+            ("2025-08-16", "Krishna Janmashtami"),
+            ("2025-10-02", "Dussehra"),
+            ("2025-10-20", "Diwali"),
+            ("2025-11-05", "Birthday of Guru Nanak Dev Ji"),
+        )
+
+    def test_optional_2026(self):
+        self.assertOptionalHolidays(
+            Pakistan(categories=OPTIONAL, years=2026, islamic_show_estimated=False),
+            ("2026-01-23", "Basant Panchami"),
+            ("2026-03-04", "Holi"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-05", "Easter Sunday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-04-14", "Baisakhi"),
+            ("2026-04-21", "Eid-e-Rizwan (Bahai)"),
+            ("2026-08-04", "Chehlum"),
+            ("2026-08-15", "Nauroze (Parsi New Year)"),
+            ("2026-09-04", "Krishna Janmashtami"),
+            ("2026-10-20", "Dussehra"),
+            ("2026-11-08", "Diwali"),
+            ("2026-11-24", "Birthday of Guru Nanak Dev Ji"),
+        )
+
     def test_l10n_default(self):
         self.assertLocalizedHolidays(
             ("2024-02-05", "Kashmir Solidarity Day"),
@@ -318,4 +368,63 @@ class TestPakistan(CommonCountryTests, TestCase):
             ("2024-09-17", "عید میلاد النبی"),
             ("2024-11-09", "یوم اقبال"),
             ("2024-12-25", "یوم قائداعظم"),
+        )
+
+    def test_l10n_default_other_categories(self):
+        self.assertLocalizedHolidays(
+            ("2026-01-23", "Basant Panchami"),
+            ("2026-03-04", "Holi"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-05", "Easter Sunday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-04-14", "Baisakhi"),
+            ("2026-04-21", "Eid-e-Rizwan (Bahai)"),
+            ("2026-08-04", "Chehlum (estimated)"),
+            ("2026-08-15", "Nauroze (Parsi New Year)"),
+            ("2026-09-04", "Krishna Janmashtami"),
+            ("2026-10-20", "Dussehra"),
+            ("2026-11-08", "Diwali"),
+            ("2026-11-24", "Birthday of Guru Nanak Dev Ji"),
+            ("2026-12-26", "Day after Christmas"),
+            categories=(CHRISTIAN, OPTIONAL),
+        )
+
+    def test_l10n_en_us_other_categories(self):
+        self.assertLocalizedHolidays(
+            "en_US",
+            ("2026-01-23", "Basant Panchami"),
+            ("2026-03-04", "Holi"),
+            ("2026-04-03", "Good Friday"),
+            ("2026-04-05", "Easter Sunday"),
+            ("2026-04-06", "Easter Monday"),
+            ("2026-04-14", "Baisakhi"),
+            ("2026-04-21", "Eid-e-Rizwan (Bahai)"),
+            ("2026-08-04", "Chehlum (estimated)"),
+            ("2026-08-15", "Nauroze (Parsi New Year)"),
+            ("2026-09-04", "Krishna Janmashtami"),
+            ("2026-10-20", "Dussehra"),
+            ("2026-11-08", "Diwali"),
+            ("2026-11-24", "Birthday of Guru Nanak Dev Ji"),
+            ("2026-12-26", "Day after Christmas"),
+            categories=(CHRISTIAN, OPTIONAL),
+        )
+
+    def test_l10n_ur_pk_other_categories(self):
+        self.assertLocalizedHolidays(
+            "ur_PK",
+            ("2026-01-23", "بسنت پنچمی"),
+            ("2026-03-04", "ہولی"),
+            ("2026-04-03", "گڈ فرائیڈے"),
+            ("2026-04-05", "ایسٹر سنڈے"),
+            ("2026-04-06", "ایسٹر پیر"),
+            ("2026-04-14", "بیساکھی"),
+            ("2026-04-21", "عید رضوان (بہائی)"),
+            ("2026-08-04", "چہلم (اندازاً)"),
+            ("2026-08-15", "نوروز (پارسی نیا سال)"),
+            ("2026-09-04", "کرشن جنم اشٹمی"),
+            ("2026-10-20", "دسہرہ"),
+            ("2026-11-08", "دیوالی"),
+            ("2026-11-24", "گرونانک دیو جی کا یوم پیدائش"),
+            ("2026-12-26", "کرسمس کے بعد کا دن"),
+            categories=(CHRISTIAN, OPTIONAL),
         )
